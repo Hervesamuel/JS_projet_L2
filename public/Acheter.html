@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Achats</title>
+    <link rel="stylesheet" href="Acheter.css">
+</head>
+<body>
+
+    <h2>Liste des Achats</h2>
+
+    <div class="navigation">
+        <a href="Menu.html" class="btnNav retour">Retour</a>
+        <a href="facture.html" class="btnNav avancer">Facturation</a>
+    </div>
+
+    <form id="formAchat">
+        <div class="champ">
+            <label>Sélectionner Client</label>
+            <select id="Id_Client" required></select>
+
+            <label>Sélectionner Logement</label>
+            <select id="Id_log" required></select>
+
+            <label>Type de Paiement</label>
+            <select id="type_paem">
+                <option value="Credit">Credit</option>
+                <option value="Chèque">Chèque</option>
+                <option value="Espèce">Espèce</option>
+            </select>
+
+            <label>Date d'achat</label>
+            <input type="date" id="date" required>
+
+            <div class="buttons">
+                <button type="submit" id="btnvalider">Valider l'achat</button>
+                <button type="button" id="btnmodification">Modifier l'achat</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="tableaux">
+        <table border="1" id="tableAchats">
+            <thead>
+                <tr>
+                    <th>Id Achat</th>
+                    <th>Type de Paiement</th>
+                    <th>Date</th>
+                    <th>Nom Client</th>
+                    <th>Nom Logement</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+<script src="Acheter.js"></script>
+</body>
+</html>

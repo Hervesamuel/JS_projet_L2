@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Latéral</title>
+  <link rel="stylesheet" href="Menu.css">
+  <script src="Menu.js"></script>
+
+</head>
+<body>
+  <div class="container">
+    <!-- Menu latéral -->
+    <aside class="sidebar"> 
+        <div class="profile">
+            <br> <br> <br>
+            <img src="profil.jpg" alt="Profil" class="profile-img"> <br> <br> <br>
+            <h2>IMMOBILLIER</h2> <br> <br> <br>
+          </div>
+          <nav class="menu">
+              <ul>
+                <li><a href="index.html" target="contenu">CLIENT</a></li>
+                <li><a href="logement.html" target="contenu">LOGEMENT</a></li>
+                <li><a href="Acheter.html" target="contenu">ACHAT</a></li>
+                <li><a href="facture.html" target="contenu">FACTURE</a></li>
+                <li><a href="statistique.html" target="contenu">STATISTIQUE</a></li>
+                
+              </ul>
+              <button type="button" id="btnDeconnexion" style="font-weight: bolder; cursor: pointer;">
+                DECONNECTION
+              </button>
+          </nav>
+      
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+      <section id="client" class="page"></section>
+      <section id="logement" class="page"></section>
+      <section id="Acheter" class="page"></section>
+      <section id="facture" class="page"></section>
+      <section id="deconnexion" class="page"></section>
+
+      <br> <br> <br> <br> <br> <br><br>    
+      <div class="salutation">
+            <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+           
+          <br> <br> 
+            <p> GESTION IMMOBILLIER <br><br> <br> <br>
+                ET JE VOUS FELICITE ! BIENVENUE SUR NOTRE APPLICATION 
+                <br> <br> <br> <br>
+            </BR></p>
+           </div>
+
+    </main>
+  </div>
+
+  <script>
+
+const btnDeconnexion = document.getElementById('btnDeconnexion');
+
+btnDeconnexion.onclick = function() {
+  // Affiche la confirmation
+  const confirmation = confirm("Êtes-vous sûr de vouloir vous déconnecter ?");
+  
+  if (confirmation) {
+    // Redirection vers Admincnx.html dans le frame "contenu"
+    if (window.frames['contenu']) {
+      window.frames['contenu'].location.href = "Admincnx.html";
+    } else {
+      // Si pas de frame nommé "contenu", redirection normale
+      window.location.href = "Admincnx.html";
+    }
+  }
+}
+
+function afficherPage(id) {
+  // Cacher toutes les sections
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(page => page.classList.remove('active'));
+
+  // Afficher celle sélectionnée
+  const activePage = document.getElementById(id);
+  if (activePage) {
+    activePage.classList.add('active');
+  }
+}
+
+
+  </script>
+</body>
+</html>

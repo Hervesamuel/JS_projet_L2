@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrateur</title>
+    <link rel="stylesheet" href="Admincnx.css">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <script src="../js/bootstrap.bundle.js"></script>
+</head>
+
+<body>
+  <div class="container mt-3" id="container">
+
+    <div class="mg" style="display: flex; justify-content: space-between;">
+      <!-- Boutons retour/logout si besoin -->
+    </div>
+
+    <div class="image">
+      <img src="../Image/icons8_customer_40px.png" alt="">
+    </div> 
+
+    <h3 style="color: white;"> SE CONNECTER </h3>  
+    <hr style="color: white;"> <hr style="color: white;">
+                
+    <!-- 🔹 Formulaire de connexion -->
+    <form id="loginForm">
+
+      <div class="mb-1 mt-3">
+        <label for="email">Email</label>
+        <div class="email"> 
+          <img src="../Image/email1.png" alt="">
+          <input type="email" class="form-control" id="email" placeholder="Enter email" name="email" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="pwd">Mot de passe</label>
+        <div class="password">
+          <img src="../Image/cadena.png" alt="">
+          <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pswd" required>
+        </div>
+      </div> <br>
+
+      <button type="submit" class="btn btn-primary" id="send">Se connecter</button>
+      <div id="messageErreur" style="color: red; margin-top:10px;"></div>
+    </form>
+  </div>
+
+  <!-- 🔹 Script pour envoi au serveur -->
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e){
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("pwd").value;
+
+      const response = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, mdp: password })
+      });
+
+      const result = await response.json();
+
+      if(result.success){
+        window.location.href = "Menu.html"; // ✅ Redirection si OK
+      } else {
+        document.getElementById("messageErreur").textContent = result.message;
+      }
+    });
+  </script>
+</body>
+</html>

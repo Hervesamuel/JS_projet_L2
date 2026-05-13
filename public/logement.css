@@ -1,0 +1,95 @@
+
+body{
+    
+    margin: 0px;
+    padding: 0px;
+    background: linear-gradient(135deg, rgb(76, 48, 236),  white); /* Violet lumineux */
+
+}
+.titre{
+    text-align: center;
+    font-size: 1.2vw;
+    margin-top: 15vw;
+    font-family: 'Courier New', Courier, monospace;
+    color: rgb(255, 127, 80);
+}
+.forme{
+    margin-left: 17vw;
+}
+
+.avancer{
+    background-color: rgba(0, 0, 0, 0.29);
+    width: 3vw;
+    height: 2.8vw;
+    border-radius: 0.2vw;
+}
+.retour{
+    background-color: rgba(0, 0, 0, 0.375);
+    width: 2.5vw;
+    height: 2.8vw;
+    border-radius: 0.2vw;
+}
+.image{
+    margin-top: 2vw;
+    display: flex;
+    gap: 0.5vw;
+    
+}
+.forme{
+
+    margin-left: 5vw;
+    border: 1px solid black;
+    width: 30vw;
+    height: 28vw;
+    border-radius: 1vw;
+}
+#formelogement{
+    margin-left: 7vw;
+    margin-top: 2vw;    
+}
+.recher{
+    margin-left: 7vw; 
+}
+input{
+    width: 13vw;
+    height: 1.5vw;
+    border-radius: 6px;
+}
+select{
+    width: 13.5vw;
+    height: 1.6vw;
+    border-radius: 6px;
+
+
+}
+button{
+    width: 5vw;
+    height: 1.8vw;
+    border-radius: 6px;
+}
+.tablog{
+
+    margin-left: 50%;
+    margin-top: -30vw;
+}
+.tablog h3{
+
+    text-decoration: underline;
+    text-align: center;
+    margin-right: 7vw;
+    color: green;
+    text-transform: lowercase;
+    font-size: 1.8vw;
+
+}
+#btnlogAjouter{
+    color: white;
+    background-color: green;
+}
+#btnlogModifier{
+    color: white;
+    background-color: orange;
+}
+#supprimerLogement{
+    background-color:  rgba(241, 45, 45, 0.622);
+}

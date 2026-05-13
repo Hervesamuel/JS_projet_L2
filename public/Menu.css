@@ -1,0 +1,139 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  height: 100vh;
+
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+.salutation{
+  background-image: url("./Image/crm-customer-relationship-management-concept-260nw-2498524205.jpg");
+  height: 28vw;
+  width: 60vw;
+  margin-left: 15%;
+  border-radius: 15px;
+  
+}
+
+.sidebar {
+  width: 280px;
+  background-color: rgb(13, 10, 160);
+  color: white;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 3px solid white;
+}
+p{
+  color: rgb(13, 10, 160);
+}
+.profile h2 {
+  font-size: 1.2vw;
+  margin: 10px 0;
+  color: yellow;
+  text-align: center;
+}
+.menu ul li {
+  margin-bottom: 80px;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+button{
+  background-color: red;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+  width: auto;
+  height: 2.5vw;
+  border-radius: 10px;
+}
+.menu li {
+  margin: 15px 0;
+  width: 100%;
+}
+
+.menu li a {
+  display: block;
+  width: 90%;
+  margin: auto;
+  padding: 10px 15px;
+  text-align: center;
+  color: white;
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.menu li a:hover {
+  background-color: #34495e;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+  /* background: linear-gradient(135deg, white, #3179c1); */
+  overflow-y: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.salutation {
+  margin-top: 5vw;
+  color: rgb(36, 93, 36);
+  font-weight: bold;
+  font-size: 2vw;
+  text-align: center;
+  font-family: 'Lora', serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+      flex-direction: column;
+  }
+  .sidebar {
+      width: 100%;
+      flex-direction: row;
+      overflow-x: auto;
+      justify-content: space-around;
+  }
+  .menu li {
+      margin: 0 5px;
+  }
+  .menu li a {
+      padding: 8px 12px;
+      font-size: 3vw;
+  }
+  .profile-img {
+      display: none;
+  }
+  .profile h2 {
+      font-size: 4vw;
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Créer Facture</title>
+</head>
+<body>
+    <h2>Avoir de facture</h2>
+    <form id="factureForm">
+        <label>Sélectionner Client</label><br>
+        <select name="Id_Client" id="Id_Client" required></select><br><br>
+
+        <label>Sélectionner Logement</label><br>     
+        <select name="Id_log" id="Id_log" required></select><br><br>
+
+        <label>Type de Payement</label><br>
+        <select name="type_paem" id="type_paem" required>
+            <option value="Credit">Credit</option>
+            <option value="Chèque">Chèque</option>
+            <option value="Espèce">Espèce</option>
+        </select><br><br>
+
+        <label>Entrer la Date de facture</label><br>
+        <input type="date" name="date" id="date" required /><br><br>
+
+        <button type="submit">FACTURE</button>
+    </form>
+
+    <script>
+        // Charger clients
+        fetch('/recuperationClient')
+            .then(res => res.json())
+            .then(clients => {
+                const select = document.getElementById('Id_Client');
+                select.innerHTML = '';
+                clients.forEach(c => {
+                    const option = document.createElement('option');
+                    option.value = c.Id_Client;
+                    option.textContent = c.Nom;
+                    select.appendChild(option);
+                });
+            })
+            .catch(() => {
+                alert("Erreur de chargement des clients");
+            });
+
+        // Charger logements
+        fetch('/recupererlogement')
+            .then(res => res.json())
+            .then(logements => {
+                const select = document.getElementById('Id_log');
+                select.innerHTML = '';
+                logements.forEach(l => {
+                    const option = document.createElement('option');
+                    option.value = l.Id_log;
+                    option.textContent = `${l.Nom} - ${l.Prix} Ar`;
+                    option.dataset.prix = l.Prix; // stocker prix pour récupérer facilement
+                    select.appendChild(option);
+                });
+            })
+            .catch(() => {
+                alert("Erreur de chargement des logements");
+            });
+
+        // Gérer la soumission
+        document.getElementById('factureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientSelect = document.getElementById('Id_Client');
+            const logementSelect = document.getElementById('Id_log');
+            const typePaiement = document.getElementById('type_paem').value;
+            const date = document.getElementById('date').value;
+
+            const nomClient = clientSelect.selectedOptions[0].textContent;
+            const logementText = logementSelect.selectedOptions[0].textContent;
+            const prix = logementSelect.selectedOptions[0].dataset.prix;
+
+            if (!date) {
+                alert("Veuillez sélectionner une date.");
+                return;
+            }
+
+            const facture = {
+                nomClient,
+                logement: logementText,
+                typePaiement,
+                date,
+                prix
+            };
+
+            fetch('/api/facture', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(facture)
+            })
+            .then(res => {
+                if(res.ok) {
+                    window.location.href = 'facture.html';
+                } else {
+                    alert("Erreur lors de l'envoi de la facture.");
+                }
+            })
+            .catch(() => alert("Erreur réseau."));
+        });
+    </script>
+</body>
+</html>

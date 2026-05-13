@@ -1,0 +1,24 @@
+{
+    "name": "Gestion_immobilier-express",
+    "version": "1.0.0",
+    "description ": "Application de grstion du proprieté et de Clients.",
+    "main": "serveur.js",
+    "scripts": {
+        "start": "node serveur.js",
+        "dev": "nodemon serveur.js"
+    },
+    "author": "hervé",
+    "license": "MIT",
+    "Dependencies": {
+        "express": "^4.18.2"
+    },
+    "devDependancies": {
+        "nodemon": "^3.1.0"
+    },
+    "dependencies": {
+        "body-parser": "^2.2.0",
+        "cors": "^2.8.5",
+        "express": "^5.1.0",
+        "mysql2": "^3.14.1"
+    }
+}

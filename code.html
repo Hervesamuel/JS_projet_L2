@@ -1,0 +1,47 @@
+// Récupérer les données pour graphe par type de logement
+app.get('/statistique/type', (req, res) => {
+    const sql = `SELECT Typelog AS type, COUNT(*) AS total FROM Logement GROUP BY Typelog`;
+    db.query(sql, (err, result) => {
+        if(err) throw err;
+        res.json(result);
+    });
+});
+
+// Récupérer les données pour graphe par région (à partir de l'adresse)
+app.get('/statistique/region', (req, res) => {
+    const sql = `SELECT Adresse FROM Logement`;
+    db.query(sql, (err, result) => {
+        if(err) throw err;
+        // Extraire la "région" depuis l'adresse et compter
+        const compteRegion = {};
+        result.forEach(item => {
+            const parts = item.Adresse.split(',');
+            const region = parts[parts.length - 1].trim();
+            compteRegion[region] = (compteRegion[region] || 0) + 1;
+        });
+        const data = Object.keys(compteRegion).map(region => ({ adresse: region, total: compteRegion[region] }));
+        res.json(data);
+    });
+});
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+
+
+
+
+    
+</body>
+</html>
+
+

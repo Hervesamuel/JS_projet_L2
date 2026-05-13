@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="logement.css">
+
+     
+</head>
+<body>
+    
+   <div class="titre">
+    <h2>GESTION DE LOGEMENT </h2>
+   </div>
+   <div class="image">
+  
+    <a href="Menu.html">
+      <div class="retour">
+        <img src="Image/Retour.png" alt="">
+      </div>
+    </a>
+  
+    <a href="Acheter.html">
+      <div class="avancer">
+        <img src="Image/Avancer.png" alt="">
+      </div>
+    </a>
+   
+  </div>  
+    <div class="forme">
+      <form id="formelogement">
+        <input type="hidden" id="idlog" name="idlog">
+        <label>Nom du Logement</label> <br>
+        <input type="text" id="nomlog" name="nomlog" placeholder="Nom" onkeypress="champNom()"><br>
+        <label>Type de Logement</label> <br>
+        <input type="text" id="typelog" name="typelog" placeholder="Type de logement" onkeypress="champNom()"><br>
+        <label>Prix de Logemet</label> <br>
+        <input type="number" id="prix" name="prix" placeholder="Prix de Logement" min="1"  onkeypress="chamPrix(event)"><br>
+        <label>Quantité</label> <br>
+        <input type="number" id="quantite" name="quantite" placeholder="Quantité" min="1"  onkeypress="chamPrix(event)"><br>
+        <label>Entrer l'adresse de Logement</label> <br>
+        <select name="adresse" id="adresse">
+                <option value=""></option>
+                <option value="Antananarivo">Antananarivo</option>
+                <option value="Fianarantsoa">Fianarantsoa</option>
+                <option value="Toamasina">Toamasina</option>
+                <option value="Toliara">Toliara</option>
+                <option value="Mahajanga">Mahajanga</option>
+                <option value="Antsiranana">Antsiranana</option>
+                
+        </select>
+        <br><br>       
+          <button type="submit" id="btnlogAjouter" >Ajouter</button>
+          <button type="button" id="btnlogModifier">Modifier</button> 
+          <button type="submit" id="btnCancel" >Cancel</button>
+    </form>
+    <div class="recher">
+
+      <h3>RECHERCHE DU LOGEMENT</h3>
+      <h3>Recherche du Logement</h3>
+
+      <input type="text" id="recherchelogement" placeholder="Recherche" onkeyup="recherchelogement()">
+
+      
+    </div>
+      
+  
+        
+          
+   
+    </div>
+
+    
+  <div class="tablog">
+    <table border="1" id="tableLogements">
+      <thead>
+        <tr>
+          <th>Id_Logement</th>
+          <th>Nom</th>
+          <th>Type</th>
+          <th>Prix</th>
+          <th>Quantité</th>
+          <th>Adresse</th>
+          <th>Action</th>
+        </tr>
+
+      </thead>
+      
+      <tbody></tbody>
+    </table>
+  </div>
+
+<div class="js">
+
+
+<script>
+
+
+
+                // TRAVAIL EN JAVASCRIPT
+
+
+      //FONCTION POUR VALIDER LE CHAMP NOM-LOG(Sans caractère Specieaux)
+
+function champNom() {
+  const regex = /^[a-zA-ZÀ-ÿ\s]+$/;
+  if(!regex.test(event.key)){
+    event.preventDefault();
+  }
+}
+
+      // CHAMP PRIX
+
+function chamPrix(event){
+    if(!/\d/.test(event.key)) {
+      event.preventDefault();
+    }
+}
+
+        //BOUTTON AJOUTER LOGEMENT
+
+document.getElementById('btnlogAjouter').addEventListener('click', function (e) {
+        e.preventDefault();
+        const nom = document.getElementById('nomlog').value;
+        const typelog = document.getElementById('typelog').value;
+        const prix = document.getElementById('prix').value;
+        const quantite = document.getElementById('quantite').value;
+        const adresse = document.getElementById('adresse').value;
+      
+
+      if (nom == '' || typelog == '' || prix == '' || quantite == '' || adresse == '') {
+        alert("Tous les champs sont obligatoire");
+        }
+         else {
+            fetch('/ajouterlogement', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ nom, typelog, prix, quantite, adresse })
+          }).then(() => location.reload());
+      
+    }
+
+ });
+
+ 
+ 
+        //AFFECTATION DES DONNER DANS L'INPUT
+
+function modifierLogement(id, nom, typelog, prix, quantite, adresse) {
+    document.getElementById('nomlog').value = nom;
+    document.getElementById('typelog').value = typelog;
+    document.getElementById('quantite').value = quantite;
+    document.getElementById('adresse').value = adresse;
+  
+    idLogement = id;
+    document.getElementById('btnlogModifier').ariaDisabled = true;
+    document.getElementById('btnlogAjouter').ariaDisabled = false;
+  }
+
+
+                  //FONCTION DE BOUTTON MODIFIER
+
+document.getElementById('btnlogModifier').addEventListener('click', function (e) {
+        e.preventDefault();
+        if(!idLogement) return;
+
+        const nom = document.getElementById('nomlog').value;
+        const typelog = document.getElementById('typelog').value;
+        const prix = document.getElementById('prix').value;
+        const quantite = document.getElementById('quantite').value;
+        const adresse = document.getElementById('adresse').value;
+
+        
+
+        if(nom == '' || typelog == '' || prix == '' || quantite == '' || adresse == '' ){
+          alert("Tous les champs sont Oblicatoire à completer!");
+
+        }
+          else{
+              fetch('/modifierlogement/' + idLogement, {
+                method : 'PUT',
+                headers : {'Content-Type': 'application/json'},
+                body : JSON.stringify({ nom, typelog, prix, quantite, adresse })
+              }).then(() => location.reload());
+        }
+});
+
+
+//FONCTION RECHERCHE DE LOGEMENT EXISTANT
+
+function recherchelogement() {
+    const input = document.getElementById('recherchelogement').value.toLowerCase();
+    const table = document.getElementById("tableLogements");
+    const rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+          const cells = rows[i].getElementsByTagName("td");
+          let match = false;
+
+          for (let j = 0; j < cells.length; j++) {
+            const cellText = cells[j].textContent.toLowerCase();
+            if (cellText.includes(input)) {
+              match = true;
+              break;
+            }
+          }
+
+          rows[i].style.display = match ? "" : "none";
+        }
+}
+
+
+
+              //FONCTION CHARGER TABLEAU LOGEMENT
+
+
+async function chargerLogement() {
+
+        const res = await fetch('/logements');
+        const logements = await res.json();
+       
+        const tbody = document.querySelector('#tableLogements tbody');
+        tbody.innerHTML = '';
+        logements.forEach(logement => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${logement.Id_log}</td>
+                    <td>${logement.Nom}</td>
+                    <td>${logement.Typelog}</td>
+                    <td>${logement.Prix}</td>
+                    <td>${logement.Quantite}</td>
+                    <td>${logement.Adresse}</td>
+                    <td>
+                        <button id='supprimerLogement' onclick="supprimerLogement(${logement.Id_log})">Supprimer</button>
+                        <button onclick="modifierLogement(${logement.Id_log} , '${logement.Nom}', '${logement.Typelog}', '${logement.Prix}' , '${logement.Quantite}', '${logement.Adresse}' )">Selectioner</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+ 
+                // FONCTION DE SUPPRIMER LOGEMENT
+
+  function supprimerLogement(idlog) {
+        if(confirm("voulez-vous vraiment supprimer ce logement?"))
+        {
+      fetch('/supprimerlogement/' + idlog, { method: 'DELETE' })
+      chargerLogement();
+        }
+}
+
+// Route pour récupérer les LOGEMENTS
+
+window.onload = function () {
+      chargerLogement();
+  };
+</script>
+
+
+</body>
+</html>
